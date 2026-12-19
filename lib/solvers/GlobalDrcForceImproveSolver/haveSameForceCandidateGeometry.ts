@@ -1,4 +1,27 @@
-import type { HighDensityRoute } from "../../types/high-density-types"
+import type { HighDensityRoute, Jumper } from "../../types/high-density-types"
+
+const haveSameJumpers = (
+  left: Jumper[] | undefined,
+  right: Jumper[] | undefined,
+): boolean => {
+  if (left === right) return true
+  if (!left || !right || left.length !== right.length) return false
+  for (let index = 0; index < left.length; index++) {
+    const a = left[index]!
+    const b = right[index]!
+    if (
+      a.route_type !== b.route_type ||
+      a.footprint !== b.footprint ||
+      a.start.x !== b.start.x ||
+      a.start.y !== b.start.y ||
+      a.end.x !== b.end.x ||
+      a.end.y !== b.end.y
+    ) {
+      return false
+    }
+  }
+  return true
+}
 
 /** Compare successive force proposals from the same incumbent without hashing. */
 export const haveSameForceCandidateGeometry = (
@@ -14,7 +37,7 @@ export const haveSameForceCandidateGeometry = (
       a.rootConnectionName !== b.rootConnectionName ||
       a.traceThickness !== b.traceThickness ||
       a.viaDiameter !== b.viaDiameter ||
-      a.jumpers !== b.jumpers ||
+      !haveSameJumpers(a.jumpers, b.jumpers) ||
       a.route.length !== b.route.length ||
       a.vias.length !== b.vias.length
     ) {

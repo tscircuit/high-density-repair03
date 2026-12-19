@@ -81,9 +81,9 @@ export const findTraceClearanceViaPositions = ({
   const boundaries = constraints
     .flatMap(({ segment, required }) => {
       const { start, end } = segment
-      const length = Math.sqrt(distSq(start, end))
-      if (length <= POSITION_EPSILON) return []
       const radius = required + POSITION_EPSILON
+      const length = Math.sqrt(distSq(start, end))
+      if (length <= POSITION_EPSILON) return [createCircle(start, radius)]
       const dx = ((end.y - start.y) / length) * radius
       const dy = ((start.x - end.x) / length) * radius
       return [
